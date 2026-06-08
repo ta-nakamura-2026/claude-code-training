@@ -23,8 +23,8 @@ export function useTodos() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // SSR後にlocalStorageから読み込む
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTodos(loadFromStorage());
     setIsLoaded(true);
   }, []);

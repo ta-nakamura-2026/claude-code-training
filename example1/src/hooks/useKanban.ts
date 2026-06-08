@@ -44,6 +44,7 @@ export function useKanban() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(load());
     setIsLoaded(true);
   }, []);
