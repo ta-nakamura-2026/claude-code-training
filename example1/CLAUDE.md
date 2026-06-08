@@ -49,8 +49,15 @@ npm run test:coverage # カバレッジレポート生成
 ## テスト方針
 
 - テストファイルは対象ファイルと同じディレクトリに `*.test.ts` / `*.test.tsx` で配置する。
-- カバレッジ対象は `src/app/api/**/*.ts`（`vitest.config.ts` で設定済み）。
-- `globals: true` のため `describe` / `it` / `expect` のインポート不要。
+- UI コンポーネントのテストには `@testing-library/react` を使う（`render` + `screen.getBy*`）。
+- 新しいページを追加したら `vitest.config.ts` の `coverage.include` も更新する。
+- `globals: true` のため `describe` / `it` / `expect` のインポート不要。vitest グローバル型と `@testing-library/jest-dom` の型は `src/vitest.d.ts` で宣言済み。
+
+## UI実装方針
+
+- ページ固有の文言・定数は `src/lib/<ページ名>-data.ts` に集約し、コンポーネント内にハードコードしない。
+- ページ固有のコンポーネントは `src/app/<route>/_components/` に配置する（複数ページ共有の場合のみ `src/components/` に置く）。
+- 外部リンクには必ず `target="_blank" rel="noopener noreferrer"` を付ける。
 
 ## 出力言語
 
